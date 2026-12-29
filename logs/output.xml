@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<robot generator="Robot 6.0.2 (Python 3.11.2 on win32)" generated="20231128 19:01:06.866" rpa="false" schemaversion="3">
-<suite id="s1" name="signupSuperVariavel" source="C:\QAx\projects\walkdog-robot\signupSuperVariavel.robot">
+<robot generator="Robot 6.0.2 (Python 3.11.2 on win32)" generated="20231130 15:20:29.467" rpa="false" schemaversion="3">
+<suite id="s1" name="signupReoCustomActions" source="C:\QAx\projects\walkdog-robot\tests\signupReoCustomActions.robot">
 <test id="s1-t1" name="Deve validar a tela de cadasro de um novo Dog walker" line="7">
 <kw name="Create Dictionary" library="BuiltIn">
 <var>${dog_walker}</var>
@@ -15,28 +15,48 @@
 <arg>city_uf=Águas Lindas de Goiás/GO</arg>
 <arg>cnh=toretto.jpg</arg>
 <doc>Creates and returns a dictionary based on the given ``items``.</doc>
-<msg timestamp="20231128 19:01:07.557" level="INFO">${dog_walker} = {'name': 'Jonathan Teste', 'email': 'jonteste@teste.com', 'cpf': '77002758152', 'cep': '72914502', 'street': 'Quadra 4 Conjunto A', 'number': '404', 'details': 'apto 204', 'district': 'Parque da Barra...</msg>
-<status status="PASS" starttime="20231128 19:01:07.557" endtime="20231128 19:01:07.557"/>
+<msg timestamp="20231130 15:20:30.175" level="INFO">${dog_walker} = {'name': 'Jonathan Teste', 'email': 'jonteste@teste.com', 'cpf': '77002758152', 'cep': '72914502', 'street': 'Quadra 4 Conjunto A', 'number': '404', 'details': 'apto 204', 'district': 'Parque da Barra...</msg>
+<status status="PASS" starttime="20231130 15:20:30.174" endtime="20231130 15:20:30.175"/>
 </kw>
-<kw name="Go to signup page">
+<kw name="Start session" library="base">
 <kw name="New Browser" library="Browser">
 <arg>browser=chromium</arg>
 <arg>headless=False</arg>
 <tag>BrowserControl</tag>
 <tag>Setter</tag>
 <doc>Create a new playwright Browser with specified options.</doc>
-<msg timestamp="20231128 19:01:07.557" level="INFO">{"browser": "chromium", "headless": false, "chromiumSandbox": false, "devtools": false, "handleSIGHUP": true, "handleSIGINT": true, "handleSIGTERM": true, "slowMo": 0.0, "timeout": 30000.0, "tracesDir": "C:\\QAx\\projects\\walkdog-robot\\logs\\browser\\traces\\ecf50cca-ba74-458a-896b-ae8b8305b16e"}</msg>
-<msg timestamp="20231128 19:01:07.832" level="INFO">Successfully created browser with options: {"browser":"chromium","headless":false,"chromiumSandbox":false,"devtools":false,"handleSIGHUP":true,"handleSIGINT":true,"handleSIGTERM":true,"slowMo":0,"timeout":30000,"tracesDir":"C:\\QAx\\projects\\walkdog-robot\\logs\\browser\\traces\\ecf50cca-ba74-458a-896b-ae8b8305b16e"}</msg>
-<status status="PASS" starttime="20231128 19:01:07.557" endtime="20231128 19:01:07.832"/>
+<msg timestamp="20231130 15:20:30.175" level="INFO">{"browser": "chromium", "headless": false, "chromiumSandbox": false, "devtools": false, "handleSIGHUP": true, "handleSIGINT": true, "handleSIGTERM": true, "slowMo": 0.0, "timeout": 30000.0, "tracesDir": "C:\\QAx\\projects\\walkdog-robot\\logs\\browser\\traces\\d9b19c0b-8c80-48a2-aa1e-38b4c7f6f3f5"}</msg>
+<msg timestamp="20231130 15:20:30.440" level="INFO">Successfully created browser with options: {"browser":"chromium","headless":false,"chromiumSandbox":false,"devtools":false,"handleSIGHUP":true,"handleSIGINT":true,"handleSIGTERM":true,"slowMo":0,"timeout":30000,"tracesDir":"C:\\QAx\\projects\\walkdog-robot\\logs\\browser\\traces\\d9b19c0b-8c80-48a2-aa1e-38b4c7f6f3f5"}</msg>
+<status status="PASS" starttime="20231130 15:20:30.175" endtime="20231130 15:20:30.440"/>
 </kw>
 <kw name="New Page" library="Browser">
-<arg>https://walkdog.vercel.app/signup</arg>
+<arg>https://walkdog.vercel.app</arg>
 <tag>BrowserControl</tag>
 <tag>Setter</tag>
 <doc>Open a new Page.</doc>
-<msg timestamp="20231128 19:01:08.649" level="INFO">Successfully initialized new page object and opened url: https://walkdog.vercel.app/signup</msg>
-<msg timestamp="20231128 19:01:08.649" level="INFO">No context was open. New context was automatically opened when this page is created.</msg>
-<status status="PASS" starttime="20231128 19:01:07.832" endtime="20231128 19:01:08.649"/>
+<msg timestamp="20231130 15:20:31.284" level="INFO">Successfully initialized new page object and opened url: https://walkdog.vercel.app</msg>
+<msg timestamp="20231130 15:20:31.284" level="INFO">No context was open. New context was automatically opened when this page is created.</msg>
+<status status="PASS" starttime="20231130 15:20:30.440" endtime="20231130 15:20:31.284"/>
+</kw>
+<kw name="Wait For Elements State" library="Browser">
+<arg>css=h1 &gt;&gt; text=Cuidado e diversão em cada passo</arg>
+<arg>visible</arg>
+<arg>5</arg>
+<tag>PageContent</tag>
+<tag>Wait</tag>
+<doc>Waits for the element found by ``selector`` to satisfy state option.</doc>
+<msg timestamp="20231130 15:20:31.309" level="INFO">Waited for Element with selector css=h1 &gt;&gt; text=Cuidado e diversão em cada passo at state visible</msg>
+<status status="PASS" starttime="20231130 15:20:31.284" endtime="20231130 15:20:31.309"/>
+</kw>
+<status status="PASS" starttime="20231130 15:20:30.175" endtime="20231130 15:20:31.309"/>
+</kw>
+<kw name="Go to signup page" library="signup">
+<kw name="Click" library="Browser">
+<arg>css=a[href="/signup"]</arg>
+<tag>PageContent</tag>
+<tag>Setter</tag>
+<doc>Simulates mouse click on the element found by ``selector``.</doc>
+<status status="PASS" starttime="20231130 15:20:31.310" endtime="20231130 15:20:31.368"/>
 </kw>
 <kw name="Wait For Elements State" library="Browser">
 <arg>form h1</arg>
@@ -45,8 +65,8 @@
 <tag>PageContent</tag>
 <tag>Wait</tag>
 <doc>Waits for the element found by ``selector`` to satisfy state option.</doc>
-<msg timestamp="20231128 19:01:08.668" level="INFO">Waited for Element with selector form h1 at state visible</msg>
-<status status="PASS" starttime="20231128 19:01:08.649" endtime="20231128 19:01:08.668"/>
+<msg timestamp="20231130 15:20:31.375" level="INFO">Waited for Element with selector form h1 at state visible</msg>
+<status status="PASS" starttime="20231130 15:20:31.369" endtime="20231130 15:20:31.375"/>
 </kw>
 <kw name="Get Text" library="Browser">
 <arg>form h1</arg>
@@ -56,12 +76,12 @@
 <tag>Getter</tag>
 <tag>PageContent</tag>
 <doc>Returns text attribute of the element found by ``selector``.</doc>
-<msg timestamp="20231128 19:01:08.693" level="INFO">Text: 'Faça seu cadastro'</msg>
-<status status="PASS" starttime="20231128 19:01:08.668" endtime="20231128 19:01:08.693"/>
+<msg timestamp="20231130 15:20:31.395" level="INFO">Text: 'Faça seu cadastro'</msg>
+<status status="PASS" starttime="20231130 15:20:31.375" endtime="20231130 15:20:31.395"/>
 </kw>
-<status status="PASS" starttime="20231128 19:01:07.557" endtime="20231128 19:01:08.693"/>
+<status status="PASS" starttime="20231130 15:20:31.310" endtime="20231130 15:20:31.395"/>
 </kw>
-<kw name=" Fill signup form">
+<kw name=" Fill signup form" library="signup">
 <arg>${dog_walker}</arg>
 <kw name="Fill Text" library="Browser">
 <arg>css=input[name=name]</arg>
@@ -69,8 +89,8 @@
 <tag>PageContent</tag>
 <tag>Setter</tag>
 <doc>Clears and fills the given ``txt`` into the text field found by ``selector``.</doc>
-<msg timestamp="20231128 19:01:08.694" level="INFO">Fills the text 'Jonathan Teste' in the given field.</msg>
-<status status="PASS" starttime="20231128 19:01:08.694" endtime="20231128 19:01:08.712"/>
+<msg timestamp="20231130 15:20:31.396" level="INFO">Fills the text 'Jonathan Teste' in the given field.</msg>
+<status status="PASS" starttime="20231130 15:20:31.396" endtime="20231130 15:20:31.413"/>
 </kw>
 <kw name="Fill Text" library="Browser">
 <arg>css=input[name=email]</arg>
@@ -78,8 +98,8 @@
 <tag>PageContent</tag>
 <tag>Setter</tag>
 <doc>Clears and fills the given ``txt`` into the text field found by ``selector``.</doc>
-<msg timestamp="20231128 19:01:08.712" level="INFO">Fills the text 'jonteste@teste.com' in the given field.</msg>
-<status status="PASS" starttime="20231128 19:01:08.712" endtime="20231128 19:01:08.720"/>
+<msg timestamp="20231130 15:20:31.414" level="INFO">Fills the text 'jonteste@teste.com' in the given field.</msg>
+<status status="PASS" starttime="20231130 15:20:31.413" endtime="20231130 15:20:31.422"/>
 </kw>
 <kw name="Fill Text" library="Browser">
 <arg>css=input[name=cpf]</arg>
@@ -87,8 +107,8 @@
 <tag>PageContent</tag>
 <tag>Setter</tag>
 <doc>Clears and fills the given ``txt`` into the text field found by ``selector``.</doc>
-<msg timestamp="20231128 19:01:08.720" level="INFO">Fills the text '77002758152' in the given field.</msg>
-<status status="PASS" starttime="20231128 19:01:08.720" endtime="20231128 19:01:08.735"/>
+<msg timestamp="20231130 15:20:31.422" level="INFO">Fills the text '77002758152' in the given field.</msg>
+<status status="PASS" starttime="20231130 15:20:31.422" endtime="20231130 15:20:31.439"/>
 </kw>
 <kw name="Fill Text" library="Browser">
 <arg>css=input[name=cep]</arg>
@@ -96,15 +116,15 @@
 <tag>PageContent</tag>
 <tag>Setter</tag>
 <doc>Clears and fills the given ``txt`` into the text field found by ``selector``.</doc>
-<msg timestamp="20231128 19:01:08.735" level="INFO">Fills the text '72914502' in the given field.</msg>
-<status status="PASS" starttime="20231128 19:01:08.735" endtime="20231128 19:01:08.752"/>
+<msg timestamp="20231130 15:20:31.439" level="INFO">Fills the text '72914502' in the given field.</msg>
+<status status="PASS" starttime="20231130 15:20:31.439" endtime="20231130 15:20:31.451"/>
 </kw>
 <kw name="Click" library="Browser">
 <arg>css=input[type=button][value$=CEP]</arg>
 <tag>PageContent</tag>
 <tag>Setter</tag>
 <doc>Simulates mouse click on the element found by ``selector``.</doc>
-<status status="PASS" starttime="20231128 19:01:08.752" endtime="20231128 19:01:08.797"/>
+<status status="PASS" starttime="20231130 15:20:31.451" endtime="20231130 15:20:31.497"/>
 </kw>
 <kw name="Get Property" library="Browser">
 <arg>css=input[name=addressStreet]</arg>
@@ -115,8 +135,8 @@
 <tag>Getter</tag>
 <tag>PageContent</tag>
 <doc>Returns the ``property`` of the element found by ``selector``.</doc>
-<msg timestamp="20231128 19:01:09.286" level="INFO">Property: 'Quadra 4 Conjunto A'</msg>
-<status status="PASS" starttime="20231128 19:01:08.798" endtime="20231128 19:01:09.286"/>
+<msg timestamp="20231130 15:20:31.993" level="INFO">Property: 'Quadra 4 Conjunto A'</msg>
+<status status="PASS" starttime="20231130 15:20:31.497" endtime="20231130 15:20:31.993"/>
 </kw>
 <kw name="Get Property" library="Browser">
 <arg>css=input[name=addressDistrict]</arg>
@@ -127,8 +147,8 @@
 <tag>Getter</tag>
 <tag>PageContent</tag>
 <doc>Returns the ``property`` of the element found by ``selector``.</doc>
-<msg timestamp="20231128 19:01:09.286" level="INFO">Property: 'Parque da Barragem Setor 06'</msg>
-<status status="PASS" starttime="20231128 19:01:09.286" endtime="20231128 19:01:09.286"/>
+<msg timestamp="20231130 15:20:32.007" level="INFO">Property: 'Parque da Barragem Setor 06'</msg>
+<status status="PASS" starttime="20231130 15:20:31.993" endtime="20231130 15:20:32.007"/>
 </kw>
 <kw name="Get Property" library="Browser">
 <arg>css=input[name=addressCityUf]</arg>
@@ -139,8 +159,8 @@
 <tag>Getter</tag>
 <tag>PageContent</tag>
 <doc>Returns the ``property`` of the element found by ``selector``.</doc>
-<msg timestamp="20231128 19:01:09.303" level="INFO">Property: 'Águas Lindas de Goiás/GO'</msg>
-<status status="PASS" starttime="20231128 19:01:09.286" endtime="20231128 19:01:09.303"/>
+<msg timestamp="20231130 15:20:32.013" level="INFO">Property: 'Águas Lindas de Goiás/GO'</msg>
+<status status="PASS" starttime="20231130 15:20:32.007" endtime="20231130 15:20:32.013"/>
 </kw>
 <kw name="Fill Text" library="Browser">
 <arg>css=input[name=addressNumber]</arg>
@@ -148,8 +168,8 @@
 <tag>PageContent</tag>
 <tag>Setter</tag>
 <doc>Clears and fills the given ``txt`` into the text field found by ``selector``.</doc>
-<msg timestamp="20231128 19:01:09.304" level="INFO">Fills the text '404' in the given field.</msg>
-<status status="PASS" starttime="20231128 19:01:09.304" endtime="20231128 19:01:09.310"/>
+<msg timestamp="20231130 15:20:32.014" level="INFO">Fills the text '404' in the given field.</msg>
+<status status="PASS" starttime="20231130 15:20:32.014" endtime="20231130 15:20:32.020"/>
 </kw>
 <kw name="Fill Text" library="Browser">
 <arg>css=input[name=addressDetails]</arg>
@@ -157,79 +177,43 @@
 <tag>PageContent</tag>
 <tag>Setter</tag>
 <doc>Clears and fills the given ``txt`` into the text field found by ``selector``.</doc>
-<msg timestamp="20231128 19:01:09.310" level="INFO">Fills the text 'apto 204' in the given field.</msg>
-<status status="PASS" starttime="20231128 19:01:09.310" endtime="20231128 19:01:09.319"/>
+<msg timestamp="20231130 15:20:32.020" level="INFO">Fills the text 'apto 204' in the given field.</msg>
+<status status="PASS" starttime="20231130 15:20:32.020" endtime="20231130 15:20:32.020"/>
 </kw>
 <kw name="Upload File By Selector" library="Browser">
 <arg>css=input[type=file]</arg>
-<arg>${EXECDIR}/${dog_walker}[cnh]</arg>
+<arg>${EXECDIR}/resouces/fixtures/${dog_walker}[cnh]</arg>
 <tag>PageContent</tag>
 <tag>Setter</tag>
 <doc>Uploads file from `path` to file input element matched by selector.</doc>
-<status status="PASS" starttime="20231128 19:01:09.319" endtime="20231128 19:01:09.338"/>
+<msg timestamp="20231130 15:20:32.035" level="FAIL">ValueError: Nonexistent input file path 'C:\QAx\projects\walkdog-robot\resouces\fixtures\toretto.jpg'</msg>
+<status status="FAIL" starttime="20231130 15:20:32.020" endtime="20231130 15:20:32.036"/>
 </kw>
-<status status="PASS" starttime="20231128 19:01:08.694" endtime="20231128 19:01:09.339"/>
+<status status="FAIL" starttime="20231130 15:20:31.395" endtime="20231130 15:20:32.036"/>
 </kw>
-<kw name="Submit signup form">
-<kw name="Click" library="Browser">
-<arg>css=.button-register</arg>
-<tag>PageContent</tag>
-<tag>Setter</tag>
-<doc>Simulates mouse click on the element found by ``selector``.</doc>
-<status status="PASS" starttime="20231128 19:01:09.339" endtime="20231128 19:01:09.378"/>
+<kw name="Submit signup form" library="signup">
+<status status="NOT RUN" starttime="20231130 15:20:32.037" endtime="20231130 15:20:32.037"/>
 </kw>
-<status status="PASS" starttime="20231128 19:01:09.339" endtime="20231128 19:01:09.378"/>
-</kw>
-<kw name="Popup should be">
+<kw name="Popup should be" library="signup">
 <arg>Recebemos o seu cadastro e em breve retornaremos o contato.</arg>
-<kw name="Wait For Elements State" library="Browser">
-<arg>css=.swal2-html-container</arg>
-<arg>visible</arg>
-<arg>5</arg>
-<tag>PageContent</tag>
-<tag>Wait</tag>
-<doc>Waits for the element found by ``selector`` to satisfy state option.</doc>
-<msg timestamp="20231128 19:01:10.204" level="INFO">Waited for Element with selector css=.swal2-html-container at state visible</msg>
-<status status="PASS" starttime="20231128 19:01:09.379" endtime="20231128 19:01:10.204"/>
+<status status="NOT RUN" starttime="20231130 15:20:32.037" endtime="20231130 15:20:32.037"/>
 </kw>
-<kw name="Get Text" library="Browser">
-<arg>css=.swal2-html-container</arg>
-<arg>equal</arg>
-<arg>${expected_text}</arg>
-<tag>Assertion</tag>
-<tag>Getter</tag>
-<tag>PageContent</tag>
-<doc>Returns text attribute of the element found by ``selector``.</doc>
-<msg timestamp="20231128 19:01:10.212" level="INFO">Text: 'Recebemos o seu cadastro e em breve retornaremos o contato.'</msg>
-<status status="PASS" starttime="20231128 19:01:10.204" endtime="20231128 19:01:10.212"/>
+<kw name="Finish session" library="base">
+<status status="NOT RUN" starttime="20231130 15:20:32.037" endtime="20231130 15:20:32.037"/>
 </kw>
-<kw name="Take Screenshot" library="Browser">
-<tag>PageContent</tag>
-<doc>Takes a screenshot of the current window or element and saves it to disk.</doc>
-<msg timestamp="20231128 19:01:10.334" level="INFO" html="true">&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td colspan="3"&gt;&lt;a href="browser/screenshot/robotframework-browser-screenshot-1.png" target="_blank"&gt;&lt;img src="browser/screenshot/robotframework-browser-screenshot-1.png" width="800px"/&gt;&lt;/a&gt;</msg>
-<status status="PASS" starttime="20231128 19:01:10.212" endtime="20231128 19:01:10.335"/>
-</kw>
-<kw name="Sleep" library="BuiltIn">
-<arg>20</arg>
-<doc>Pauses the test executed for the given time.</doc>
-<msg timestamp="20231128 19:01:30.336" level="INFO">Slept 20 seconds</msg>
-<status status="PASS" starttime="20231128 19:01:10.335" endtime="20231128 19:01:30.336"/>
-</kw>
-<status status="PASS" starttime="20231128 19:01:09.379" endtime="20231128 19:01:30.336"/>
-</kw>
-<status status="PASS" starttime="20231128 19:01:07.557" endtime="20231128 19:01:30.336"/>
+<status status="FAIL" starttime="20231130 15:20:30.168" endtime="20231130 15:20:32.037">ValueError: Nonexistent input file path 'C:\QAx\projects\walkdog-robot\resouces\fixtures\toretto.jpg'</status>
 </test>
 <doc>Suite de testes de cadastro de dog walker</doc>
-<status status="PASS" starttime="20231128 19:01:06.866" endtime="20231128 19:01:30.381"/>
+<status status="FAIL" starttime="20231130 15:20:29.467" endtime="20231130 15:20:32.074"/>
 </suite>
 <statistics>
 <total>
-<stat pass="1" fail="0" skip="0">All Tests</stat>
+<stat pass="0" fail="1" skip="0">All Tests</stat>
 </total>
 <tag>
 </tag>
 <suite>
-<stat pass="1" fail="0" skip="0" id="s1" name="signupSuperVariavel">signupSuperVariavel</stat>
+<stat pass="0" fail="1" skip="0" id="s1" name="signupReoCustomActions">signupReoCustomActions</stat>
 </suite>
 </statistics>
 <errors>
